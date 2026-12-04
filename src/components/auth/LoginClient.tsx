@@ -13,6 +13,7 @@ import { Badge } from "@/components/ui/badge";
 interface Props {
   supabaseReady: boolean;
   demoEnabled: boolean;
+  initialError?: string | null;
 }
 
 const QUICK_DEMO = [
@@ -21,12 +22,12 @@ const QUICK_DEMO = [
   { label: "Admin", email: "admin.demo@roadrescue.local", pass: "DemoAdmin!123" },
 ];
 
-export function LoginClient({ supabaseReady, demoEnabled }: Props) {
+export function LoginClient({ supabaseReady, demoEnabled, initialError = null }: Props) {
   const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(initialError);
 
   async function signInWithCreds(targetEmail: string, targetPassword: string) {
     setError(null);

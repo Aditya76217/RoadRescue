@@ -35,6 +35,7 @@ export function RegisterClient({ supabaseReady, demoEnabled }: Props) {
     setError(null);
     setLoading(true);
     try {
+      document.cookie = `rr_oauth_role=${role}; path=/; max-age=600; SameSite=Lax`;
       const supabase = createSupabaseBrowserClient();
       const { error: oauthErr } = await supabase.auth.signInWithOAuth({
         provider: "google",
